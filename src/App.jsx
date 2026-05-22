@@ -8,8 +8,6 @@ import Users from './pages/admin/Users';
 import Fees from './pages/admin/Fees';
 import Nutrition from './pages/admin/Nutrition';
 import WorldMap from './pages/WorldMap';
-import Nutrition from './pages/admin/Nutrition';
-import WorldMap from './pages/WorldMap';
 import GymBattle from './pages/GymBattle';
 import Profile from './pages/Profile';
 import useStore from './store/useStore';
