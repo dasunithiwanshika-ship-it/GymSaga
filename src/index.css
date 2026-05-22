@@ -1,0 +1,113 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Inter:wght@400;500;600&display=swap');
+
+:root {
+  /* Colors - Sleek Cyberpunk */
+  --bg-dark: #0a0a0f;
+  --bg-darker: #050508;
+  --panel-bg: rgba(15, 15, 25, 0.7);
+  --glass-border: rgba(99, 102, 241, 0.15);
+  
+  --primary: #00f0ff; /* Neon Cyan */
+  --primary-glow: rgba(0, 240, 255, 0.5);
+  
+  --accent: #bc13fe; /* Neon Purple */
+  --accent-glow: rgba(188, 19, 254, 0.5);
+  
+  --success: #00ff9d;
+  --danger: #ff003c;
+  --warning: #fce803;
+  
+  --text-main: #f8fafc;
+  --text-muted: #64748b;
+  --text-bright: #ffffff;
+
+  /* Typography */
+  --font-game: 'Orbitron', sans-serif;
+  --font-ui: 'Inter', sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg-darker);
+  color: var(--text-main);
+  font-family: var(--font-ui);
+  min-height: 100vh;
+  overflow-x: hidden;
+  /* subtle grid background for cyberpunk feel */
+  background-image: 
+    linear-gradient(rgba(0, 240, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px);
+  background-size: 30px 30px;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-game);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* Glassmorphism Panel Utility */
+.glass-panel {
+  background: var(--panel-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  box-shadow: inset 0 0 20px rgba(0, 240, 255, 0.05);
+}
+
+/* Game Button Utility */
+.btn-game {
+  background: linear-gradient(90deg, rgba(0, 240, 255, 0.1), rgba(188, 19, 254, 0.1));
+  color: var(--text-bright);
+  font-family: var(--font-game);
+  font-weight: 700;
+  border: 1px solid var(--primary);
+  padding: 14px 28px;
+  border-radius: 12px;
+  cursor: pointer;
+  text-transform: uppercase;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 15px var(--primary-glow);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-game::before {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%; width: 100%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  transition: all 0.5s ease;
+}
+
+.btn-game:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 25px var(--accent-glow);
+  border-color: var(--accent);
+}
+
+.btn-game:hover::before {
+  left: 100%;
+}
+
+/* Glow Text */
+.text-glow {
+  text-shadow: 0 0 10px var(--primary-glow), 0 0 20px var(--primary-glow);
+  color: var(--primary);
+}
+
+.text-glow-accent {
+  text-shadow: 0 0 10px var(--accent-glow), 0 0 20px var(--accent-glow);
+  color: var(--accent);
+}
+
+/* Hide scrollbar for mobile feel */
+::-webkit-scrollbar {
+  display: none;
+}
